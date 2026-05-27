@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2 · SVG ウェーブパララックス — Animation Studies</title>
+  <meta name="description" content="複数 SVG 波レイヤーがスクロールに応じて異速度で動く奥行き演出。Lusion / Active Theory 風。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="site">
+  <a class="back" href="../">
+    <span class="arrow">←</span>
+    <span>ANIMATION · INDEX</span>
+  </a>
+  <span class="cell-marker">WAVE PARALLAX</span>
+</header>
+
+<main>
+
+  <!-- ─── The Reusable Component ─────────────────── -->
+  <section class="wave-parallax" data-wave-parallax>
+
+    <div class="wp-content">
+      <span class="wp-kicker">DESIGN STUDY · 07 / ANIMATION</span>
+      <h1 class="wp-title">
+        <span>Layers drift,</span><br>
+        <span>scroll bends them.</span><br>
+        <span class="accent">Depth emerges.</span>
+      </h1>
+      <p class="wp-lead">
+        複数 SVG レイヤーの波が、スクロール「速度」に反応して跳ね上がる。そっと巻けば動かず、速く弾くとクレストが上端のキッカー付近まで届き、止めればふわっと下へ戻る。前景ほど大きく反応する。独立した横ドリフトも併走し、止まっていても海面のような微動を保つ。
+      </p>
+      <div class="wp-scroll-cue">
+        <span>SCROLL</span>
+        <span class="arr">↓</span>
+      </div>
+    </div>
+
+    <div class="wp-layers" aria-hidden="true">
+      <div class="wp-layer" data-wave-speed="0.44" data-wave-amp="45" data-wave-base="120" data-wave-segments="3" data-wave-color="#b9c8e8" data-wave-drift="46"></div>
+      <div class="wp-layer" data-wave-speed="0.50" data-wave-amp="38" data-wave-base="165" data-wave-segments="5" data-wave-color="#d2a5cb" data-wave-drift="36"></div>
+      <div class="wp-layer" data-wave-speed="0.56" data-wave-amp="30" data-wave-base="210" data-wave-segments="7" data-wave-color="#ee7191" data-wave-drift="26"></div>
+      <div class="wp-layer" data-wave-speed="0.62" data-wave-amp="22" data-wave-base="255" data-wave-segments="11" data-wave-color="#ff2d55" data-wave-drift="16"></div>
+    </div>
+
+  </section>
+
+  <!-- ─── Continuation section: lets you scroll past to observe parallax ─── -->
+  <section class="continuation">
+    <div class="cont-inner">
+      <span class="kicker">↑ FLICK FAST TO LAUNCH THE WAVES</span>
+      <h2>速さに反応する、それだけ。</h2>
+      <p>
+        スクロール「速度」(px/frame) を <code>speed</code> 倍して各レイヤーに <code>translateY</code> を与える、それ以上のものは含まれない。
+        deadzone 以下のそっとした操作では動かず、速く弾いた量に比例して跳ね上がり、止めれば rest へ戻る。
+        反応の差だけで「奥行き」が立ち上がるのは、人間が視差を距離として読むため。
+        この最短経路を、外部依存ゼロで再現するのが本セル B2 の目的。
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── Usage notes ─────────────────── -->
+  <section class="notes">
+    <div class="shou">
+      <h2>使い方</h2>
+      <span class="no">— USAGE</span>
+    </div>
+
+    <div class="notes-grid">
+      <div class="note">
+        <span class="note-no">01</span>
+        <h3>3 ファイルをコピー</h3>
+        <p>本ディレクトリの <code>index.html</code> / <code>style.css</code> / <code>script.js</code> を移植先にコピー。CSS と JS は外部依存ゼロ。</p>
+      </div>
+      <div class="note">
+        <span class="note-no">02</span>
+        <h3>レイヤーを宣言</h3>
+        <p><code>&lt;div class="wp-layer" data-wave-speed="..." data-wave-amp="..." data-wave-color="..." ...&gt;</code> の data 属性で各レイヤーの挙動を制御。JS が SVG パスを生成する。</p>
+      </div>
+      <div class="note">
+        <span class="note-no">03</span>
+        <h3>レイヤーの順序</h3>
+        <p>マークアップで上に書いたレイヤーが背面、下に書いたものが前面。背面ほど <code>speed</code> を小さく、前面ほど大きくすると自然な視差になる。</p>
+      </div>
+    </div>
+
+    <h3 class="sub-h">レイヤーごとの data 属性</h3>
+    <div class="vars">
+      <div class="var"><code>data-wave-speed</code><span>スクロールへの追従倍率（0=固定、1=スクロール等速）</span><em>0.15〜0.88</em></div>
+      <div class="var"><code>data-wave-amp</code><span>波の振幅（px、viewBox 320 基準）</span><em>18〜50</em></div>
+      <div class="var"><code>data-wave-base</code><span>波の中心線 Y 座標（viewBox 上）</span><em>180〜275</em></div>
+      <div class="var"><code>data-wave-segments</code><span>波の山の数（多いほど密な波）</span><em>3〜11</em></div>
+      <div class="var"><code>data-wave-color</code><span>レイヤーの塗り色</span><em>#b9c8e8 ほか</em></div>
+      <div class="var"><code>data-wave-drift</code><span>横ドリフト一周の時間（秒）</span><em>14〜42</em></div>
+    </div>
+
+    <h3 class="sub-h">カスタマイズ可能な CSS 変数</h3>
+    <div class="vars">
+      <div class="var"><code>--wp-height</code><span>ヒーローセクションの高さ</span><em>100vh</em></div>
+      <div class="var"><code>--wp-bg</code><span>背景色（最背景レイヤーより奥）</span><em>#f4f3ee</em></div>
+      <div class="var"><code>--wp-content-w</code><span>テキスト最大幅</span><em>1100px</em></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 ANIMATION DESIGN STUDY</span>
+  <a href="../">← INDEX</a>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
