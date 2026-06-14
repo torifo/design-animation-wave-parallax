@@ -14,6 +14,23 @@
 | 依存 | なし（Pure HTML + CSS + Vanilla JS） |
 | 推奨配置 | ファーストビュー、ブランドの「呼吸」を見せたいセクション |
 
+
+## スキルとして導入 / Install as a skill
+
+このリポジトリは Claude Code / Codex CLI 共通の **`SKILL.md`**（オープン標準）を同梱しており、AI エージェントのスキルとして使えます。リポジトリ自体をスキルディレクトリへリンクするだけです。
+
+This repo ships a cross-agent **`SKILL.md`** (open standard) usable by both Claude Code and Codex CLI. Just link the repo into the agent's skills directory.
+
+```bash
+# Claude Code
+ln -s "$(pwd)" ~/.claude/skills/anim-wave-parallax
+# Codex CLI
+ln -s "$(pwd)" ~/.codex/skills/anim-wave-parallax
+```
+
+エージェントを再起動すると `description` に基づき自動でマッチします（スキル名: `anim-wave-parallax`）。
+Restart the agent; it is matched automatically by the skill's `description` (skill name: `anim-wave-parallax`).
+
 ## 仕組み
 
 1. JS が各 `.wp-layer` の `data-*` 属性を読み、SVG パスを動的に生成（cubic bezier で滑らかな波形）
